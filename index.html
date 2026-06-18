@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuadro Comparativo - Investigación Científica, Pura y Aplicada</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --psm-blue: #1a3a6e;
+            --psm-light-blue: #2c5aa0;
+            --psm-gold: #c9a84c;
+            --text-dark: #1a1a2e;
+            --text-gray: #4a4a5a;
+            --bg-light: #f8f9fa;
+            --border-light: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-dark);
+            background: white;
+            line-height: 1.6;
+            font-size: 11pt;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 25mm 20mm;
+            margin: 0 auto;
+            background: white;
+            page-break-after: always;
+            position: relative;
+        }
+
+        .page:last-child {
+            page-break-after: auto;
+        }
+
+        /* ===== PORTADA ===== */
+        .portada {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100%;
+            text-align: center;
+            background: linear-gradient(180deg, #1a3a6e 0%, #2c5aa0 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 8px;
+        }
+
+        .portada-logo {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            padding: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .portada-logo svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .portada-header {
+            font-size: 10pt;
+            font-weight: 300;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            opacity: 0.95;
+        }
+
+        .portada-linea {
+            width: 80px;
+            height: 3px;
+            background: var(--psm-gold);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        .portada-titulo {
+            font-size: 18pt;
+            font-weight: 900;
+            margin: 20px 0;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            line-height: 1.3;
+        }
+
+        .portada-subtitulo {
+            font-size: 12pt;
+            font-weight: 400;
+            margin: 15px 0;
+            opacity: 0.9;
+        }
+
+        .portada-datos {
+            font-size: 10pt;
+            font-weight: 300;
+            line-height: 1.8;
+            margin-top: 30px;
+            opacity: 0.9;
+        }
+
+        .portada-datos strong {
+            font-weight: 500;
+        }
+
+        /* ===== CONTENIDO ===== */
+        .content-page {
+            padding-top: 10mm;
+        }
+
+        h1 {
+            font-size: 16pt;
+            color: var(--psm-blue);
+            text-align: center;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 13pt;
+            color: var(--psm-blue);
+            margin: 20px 0 12px 0;
+            font-weight: 700;
+            border-bottom: 2px solid var(--psm-blue);
+            padding-bottom: 6px;
+        }
+
+        h3 {
+            font-size: 11pt;
+            color: var(--psm-light-blue);
+            margin: 15px 0 8px 0;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 10pt;
+            color: var(--text-gray);
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        /* ===== TABLAS ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 9.5pt;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        thead {
+            background: var(--psm-blue);
+            color: white;
+        }
+
+        th {
+            padding: 10px 8px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 9pt;
+            border: 1px solid var(--psm-blue);
+        }
+
+        td {
+            padding: 8px 10px;
+            border: 1px solid var(--border-light);
+            vertical-align: top;
+            line-height: 1.5;
+        }
+
+        tbody tr:nth-child(even) {
+            background: var(--bg-light);
+        }
+
+        tbody tr:hover {
+            background: #e8f0fe;
+        }
+
+        .col-header {
+            font-weight: 700;
+            color: var(--psm-blue);
+            background: #e8f0fe;
+            text-align: center;
+            font-size: 9pt;
+        }
+
+        .row-header {
+            font-weight: 600;
+            color: var(--psm-blue);
+            background: #f0f4f8;
+            width: 18%;
+        }
+
+        /* ===== CUADRO COMPARATIVO ESPECIAL ===== */
+        .comparativo-table th {
+            background: var(--psm-blue);
+            color: white;
+            font-size: 10pt;
+            padding: 12px 8px;
+        }
+
+        .comparativo-table .col-investigacion {
+            background: #1a3a6e;
+            color: white;
+            font-weight: 700;
+            text-align: center;
+            width: 28%;
+        }
+
+        .comparativo-table .col-criterio {
+            background: #2c5aa0;
+            color: white;
+            font-weight: 600;
+            text-align: center;
+            width: 16%;
+        }
+
+        .comparativo-table td {
+            font-size: 9pt;
+            line-height: 1.5;
+        }
+
+        /* ===== LISTAS ===== */
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+
+        ul li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--psm-light-blue);
+            font-weight: bold;
+        }
+
+        ol {
+            padding-left: 20px;
+        }
+
+        ol li {
+            margin-bottom: 6px;
+            line-height: 1.5;
+            padding-left: 5px;
+        }
+
+        ol li::marker {
+            color: var(--psm-blue);
+            font-weight: bold;
+        }
+
+        /* ===== CAJAS DESTACADAS ===== */
+        .box {
+            background: var(--bg-light);
+            border-left: 4px solid var(--psm-blue);
+            padding: 12px 15px;
+            margin: 12px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .box-gold {
+            border-left-color: var(--psm-gold);
+            background: #fffdf5;
+        }
+
+        .box-green {
+            border-left-color: #2d8a4e;
+            background: #f5faf7;
+        }
+
+        .box-red {
+            border-left-color: #c0392b;
+            background: #fdf5f5;
+        }
+
+        .box h4 {
+            margin: 0 0 6px 0;
+            font-size: 10pt;
+            color: var(--psm-blue);
+        }
+
+        .box p {
+            margin: 0;
+            font-size: 9.5pt;
+        }
+
+        /* ===== DEFINICIONES ===== */
+        .definicion {
+            background: linear-gradient(135deg, #1a3a6e, #2c5aa0);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .definicion h4 {
+            color: white;
+            margin: 0 0 8px 0;
+            font-size: 11pt;
+        }
+
+        .definicion p {
+            color: white;
+            margin: 0;
+            font-size: 9.5pt;
+            line-height: 1.5;
+            opacity: 0.95;
+        }
+
+        /* ===== GRID DE CARACTERÍSTICAS ===== */
+        .caracteristicas-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .caracteristica-card {
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 12px;
+            background: white;
+        }
+
+        .caracteristica-card h4 {
+            font-size: 9pt;
+            color: var(--psm-blue);
+            margin: 0 0 8px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 6px;
+        }
+
+        .caracteristica-card ul {
+            font-size: 8.5pt;
+            margin: 0;
+        }
+
+        .caracteristica-card ul li {
+            margin-bottom: 4px;
+            padding-left: 15px;
+        }
+
+        .caracteristica-card ul li::before {
+            font-size: 0.8em;
+        }
+
+        /* ===== DOS COLUMNAS ===== */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .col-item {
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        .col-item h4 {
+            font-size: 10pt;
+            margin: 0 0 8px 0;
+            padding-bottom: 5px;
+            border-bottom: 2px solid;
+        }
+
+        .col-item ul {
+            font-size: 9pt;
+            margin: 0;
+        }
+
+        .col-item ul li {
+            margin-bottom: 5px;
+        }
+
+        .col-semejanzas h4 {
+            color: #2d8a4e;
+            border-color: #2d8a4e;
+        }
+
+        .col-semejanzas {
+            background: #f5faf7;
+            border: 1px solid #2d8a4e;
+        }
+
+        .col-diferencias h4 {
+            color: #c0392b;
+            border-color: #c0392b;
+        }
+
+        .col-diferencias {
+            background: #fdf5f5;
+            border: 1px solid #c0392b;
+        }
+
+        /* ===== REFERENCIAS ===== */
+        .referencias {
+            font-size: 9pt;
+            line-height: 1.8;
+            margin-top: 20px;
+        }
+
+        .referencias p {
+            margin-bottom: 8px;
+            text-indent: -30px;
+            padding-left: 30px;
+        }
+
+        /* ===== PIE DE PÁGINA ===== */
+        .footer-info {
+            position: absolute;
+            bottom: 15mm;
+            left: 20mm;
+            right: 20mm;
+            font-size: 8pt;
+            color: var(--text-gray);
+            text-align: center;
+            border-top: 1px solid var(--border-light);
+            padding-top: 8px;
+        }
+
+        /* ===== PRINT STYLES ===== */
+        @media print {
+            .page {
+                width: 100%;
+                padding: 15mm;
+                margin: 0;
+            }
+
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- ==================== PÁGINA 1: PORTADA ==================== -->
+    <div class="page">
+        <div class="portada">
+            <div class="portada-logo">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="20" width="160" height="160" fill="none" stroke="#1a3a6e" stroke-width="4"/>
+                    <rect x="35" y="35" width="130" height="130" fill="none" stroke="#1a3a6e" stroke-width="3"/>
+                    <rect x="50" y="50" width="100" height="100" fill="none" stroke="#1a3a6e" stroke-width="2"/>
+                    <rect x="65" y="65" width="70" height="70" fill="none" stroke="#1a3a6e" stroke-width="2"/>
+                    <rect x="80" y="80" width="40" height="40" fill="none" stroke="#1a3a6e" stroke-width="2"/>
+                    <polygon points="20,180 100,100 180,20" fill="none" stroke="#1a3a6e" stroke-width="2"/>
+                    <text x="100" y="145" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#1a3a6e">PSM</text>
+                </svg>
+            </div>
+
+            <div class="portada-header">
+                República Bolivariana de Venezuela<br>
+                Ministerio del Poder Popular para la Educación Universitaria,<br>
+                Ciencia y Tecnología<br>
+                Instituto Universitario Politécnico "Santiago Mariño"<br>
+                Extensión Puerto Ordaz
+            </div>
+
+            <div class="portada-linea"></div>
+
+            <div class="portada-titulo">
+                UNIDAD II: El Método Científico<br>
+                <span style="font-size: 14pt; font-weight: 400;">Cuadro Comparativo</span>
+            </div>
+
+            <p class="portada-subtitulo">
+                Investigación Científica, Investigación Pura<br>
+                e Investigación Aplicada
+            </p>
+
+            <div class="portada-linea"></div>
+
+            <div class="portada-datos">
+                <strong>Profesor:</strong> Raiza Rodríguez<br>
+                <strong>Estudiante:</strong> Thomas Mujica<br>
+                <strong>C.I:</strong> 30.102.703<br>
+                <strong>Carrera:</strong> Ingeniería en Sistemas<br>
+                <strong>Asignatura:</strong> Metodología de la Investigación I<br>
+                Puerto Ordaz, 17 de Junio de 2026
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PÁGINA 2: INTRODUCCIÓN Y DEFINICIONES ==================== -->
+    <div class="page content-page">
+        <h1>Cuadro Comparativo</h1>
+        <p class="subtitle">Investigación Científica, Pura y Aplicada</p>
+
+        <h2>1. Definiciones Fundamentales</h2>
+
+        <div class="definicion">
+            <h4>Investigación Científica</h4>
+            <p>Es el proceso sistemático, riguroso y verificable mediante el cual se generan nuevos conocimientos, se contrastan teorías y se descubren leyes que rigen los fenómenos naturales y sociales. Se caracteriza por el uso del método científico, la objetividad, la replicabilidad y la sometimiento del conocimiento a escrutinio de la comunidad científica. Su propósito es describir, explicar, predecir y controlar los fenómenos del mundo observable.</p>
+        </div>
+
+        <div class="definicion" style="background: linear-gradient(135deg, #8a6d1f, var(--psm-gold));">
+            <h4>Investigación Pura (Básica o Fundamental)</h4>
+            <p>También denominada investigación básica o fundamental, es aquella orientada al entendimiento de los principios básicos detrás de la operación del mundo. Su propósito principal es satisfacer la curiosidad científica y ampliar las fronteras del conocimiento teórico sin una aplicación práctica inmediata. Genera nuevas teorías o mejora las existentes, constituyendo la base sobre la cual se construye la investigación aplicada.</p>
+        </div>
+
+        <div class="definicion" style="background: linear-gradient(135deg, #2d5a3d, #4a8c5f);">
+            <h4>Investigación Aplicada (Práctica o Empírica)</h4>
+            <p>Es aquella que se lleva a cabo con el objetivo de resolver un problema puntual o satisfacer una necesidad específica de la sociedad, la industria o un ámbito particular. Se fundamenta en los conocimientos desarrollados por la investigación pura y busca aplicarlos a contextos concretos para lograr resultados prácticos e implementables. Es de naturaleza empírica y su utilidad se mide por el impacto directo en la práctica.</p>
+        </div>
+
+        <div class="footer-info">
+            Thomas Mujica | C.I: 30.102.703 | Ingeniería en Sistemas | Politécnico Santiago Mariño - Extensión Puerto Ordaz
+        </div>
+    </div>
+
+    <!-- ==================== PÁGINA 3: CARACTERÍSTICAS ==================== -->
+    <div class="page content-page">
+        <h1>Cuadro Comparativo</h1>
+        <p class="subtitle">Investigación Científica, Pura y Aplicada</p>
+
+        <h2>2. Características Principales</h2>
+
+        <div class="caracteristicas-grid">
+            <div class="caracteristica-card">
+                <h4>Investigación Científica</h4>
+                <ul>
+                    <li><strong>Sistematicidad:</strong> Sigue un proceso estructurado y metodológico riguroso, con etapas bien definidas que garantizan la validez del conocimiento generado.</li>
+                    <li><strong>Objetividad:</strong> Los resultados deben ser independientes de los juicios, valores o prejuicios del investigador, basándose en evidencia empírica verificable.</li>
+                    <li><strong>Verificabilidad:</strong> Los hallazgos pueden ser comprobados por otros investigadores mediante la replicación del estudio en condiciones similares.</li>
+                    <li><strong>Generalización:</strong> Busca establecer principios, leyes o teorías que sean aplicables más allá del contexto específico de estudio.</li>
+                    <li><strong>Comunicabilidad:</strong> Los resultados se difunden a través de publicaciones científicas, congresos y revistas para someterse al escrutinio de la comunidad académica.</li>
+                </ul>
+            </div>
+
+            <div class="caracteristica-card">
+                <h4>Investigación Pura</h4>
+                <ul>
+                    <li><strong>Naturaleza teórica:</strong> Se centra en la formulación, reformulación o validación de teorías abstractas sin pretender una aplicación inmediata.</li>
+                    <li><strong>Impulsada por la curiosidad:</strong> Su motor principal es la búsqueda intrínseca del conocimiento y el deseo de comprender los principios fundamentales de los fenómenos.</li>
+                    <li><strong>Alcance universal:</strong> Explora múltiples dimensiones de diversos campos, generando conocimiento de carácter generalizable y amplio.</li>
+                    <li><strong>Sin valor comercial directo:</strong> Los resultados no buscan generar productos o beneficios económicos inmediatos, sino expandir la base teórica.</li>
+                    <li><strong>Base de la ciencia aplicada:</strong> Constituye el fundamento teórico sobre el cual se construyen las investigaciones aplicadas y las innovaciones tecnológicas.</li>
+                </ul>
+            </div>
+
+            <div class="caracteristica-card">
+                <h4>Investigación Aplicada</h4>
+                <ul>
+                    <li><strong>Naturaleza práctica:</strong> Genera conocimientos que pueden ser implementados directamente en situaciones reales para resolver problemas concretos.</li>
+                    <li><strong>Enfoque específico:</strong> Se centra en problemas puntuales del mundo real, con alcance limitado al contexto o situación particular investigada.</li>
+                    <li><strong>Interdisciplinariedad:</strong> Combina conocimientos de múltiples disciplinas para abordar problemas complejos desde diversas perspectivas.</li>
+                    <li><strong>Resultados medibles:</strong> Su utilidad se evalúa por el impacto tangible en la práctica: mejoras en procesos, productos o soluciones sociales.</li>
+                    <li><strong>Colaboración externa:</strong> Frecuentemente se realiza en colaboración con gobiernos, empresas u organizaciones que buscan resultados aplicables en sus áreas.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-info">
+            Thomas Mujica | C.I: 30.102.703 | Ingeniería en Sistemas | Politécnico Santiago Mariño - Extensión Puerto Ordaz
+        </div>
+    </div>
+
+    <!-- ==================== PÁGINA 4: SEMEJANZAS ==================== -->
+    <div class="page content-page">
+        <h1>Cuadro Comparativo</h1>
+        <p class="subtitle">Investigación Científica, Pura y Aplicada</p>
+
+        <h2>3. Semejanzas entre los Tres Tipos de Investigación</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 8%;">N°</th>
+                    <th style="width: 22%;">Aspecto</th>
+                    <th>Descripción de la Semejanza</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-header">1</td>
+                    <td class="row-header">Uso del método científico</td>
+                    <td>Todas emplean un proceso sistemático de recolección, análisis e interpretación de datos. Ya sea pura o aplicada, toda investigación científica sigue etapas estructuradas: formulación del problema, revisión de literatura, diseño metodológico, recolección de datos, análisis y conclusiones.</td>
+                </tr>
+                <tr>
+                    <td class="col-header">2</td>
+                    <td class="row-header">Búsqueda de conocimiento</td>
+                    <td>Los tres tipos comparten el objetivo fundamental de generar nuevo conocimiento. La investigación pura lo hace a nivel teórico, la aplicada a nivel práctico, y la científica abarca ambos niveles, pero en esencia todas buscan ampliar el entendimiento humano sobre un fenómeno.</td>
+                </tr>
+                <tr>
+                    <td class="col-header">3</td>
+                    <td class="row-header">Rigor metodológico</td>
+                    <td>Requieren validez, confiabilidad y objetividad en sus procedimientos. Los instrumentos de medición deben ser validados, las muestras representativas y los análisis estadísticos apropiados, independientemente de si el enfoque es teórico o práctico.</td>
+                </tr>
+                <tr>
+                    <td class="col-header">4</td>
+                    <td class="row-header">Comunicación de resultados</td>
+                    <td>Los hallazgos de los tres tipos de investigación deben ser publicados, presentados en congresos o difundidos a través de informes técnicos. La transparencia en la metodología y los resultados permite que otros investigadores verifiquen, critiquen o construyan sobre dichos hallazgos.</td>
+                </tr>
+                <tr>
+                    <td class="col-header">5</td>
+                    <td class="row-header">Relación de complementariedad</td>
+                    <td>La investigación pura alimenta a la aplicada con teorías fundamentales, mientras que la aplicada retroalimenta a la pura con problemas reales que requieren nuevas teorías. La investigación científica abarca ambas, constituyendo un ciclo virtuoso de generación y aplicación del conocimiento.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="box box-green">
+            <h4>Nota importante</h4>
+            <p>La investigación científica es la categoría más amplia que engloba tanto a la investigación pura como a la aplicada. Es decir, toda investigación pura y toda investigación aplicada son, por definición, investigaciones científicas, pero no toda investigación científica es pura o aplicada exclusivamente; muchas investigaciones presentan características mixtas.</p>
+        </div>
+
+        <div class="footer-info">
+            Thomas Mujica | C.I: 30.102.703 | Ingeniería en Sistemas | Politécnico Santiago Mariño - Extensión Puerto Ordaz
+        </div>
+    </div>
+
+    <!-- ==================== PÁGINA 5: DIFERENCIAS ==================== -->
+    <div class="page content-page">
+        <h1>Cuadro Comparativo</h1>
+        <p class="subtitle">Investigación Científica, Pura y Aplicada</p>
+
+        <h2>4. Diferencias entre los Tres Tipos de Investigación</h2>
+
+        <table class="comparativo-table">
+            <thead>
+                <tr>
+                    <th class="col-criterio">Criterio</th>
+                    <th class="col-investigacion">Investigación Científica</th>
+                    <th class="col-investigacion">Investigación Pura</th>
+                    <th class="col-investigacion">Investigación Aplicada</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="row-header">Objetivo principal</td>
+                    <td>Generar conocimiento válido, verificable y generalizable sobre fenómenos observables mediante el método científico.</td>
+                    <td>Ampliar la comprensión teórica y descubrir principios fundamentales sin una aplicación práctica inmediata.</td>
+                    <td>Resolver problemas específicos y prácticos, generando soluciones implementables en contextos reales.</td>
+                </tr>
+                <tr>
+                    <td class="row-header">Enfoque</td>
+                    <td>Abarca tanto el enfoque teórico como el práctico, priorizando la validez y confiabilidad del conocimiento.</td>
+                    <td>Teórico, explicativo y exploratorio. Busca responder al "por qué" y el "cómo" de los fenómenos.</td>
+                    <td>Práctico, descriptivo y solucionador. Busca responder al "qué hacer" y el "cómo implementar".</td>
+                </tr>
+                <tr>
+                    <td class="row-header">Alcance</td>
+                    <td>Universal y generalizable. Busca establecer leyes o principios aplicables a múltiples contextos.</td>
+                    <td>Amplio y universal. Explora múltiples dimensiones de diversos campos sin limitarse a un problema.</td>
+                    <td>Limitado y específico. Se centra en el problema concreto que está abordando sin pretender generalizar.</td>
+                </tr>
+                <tr>
+                    <td class="row-header">Aplicabilidad</td>
+                    <td>Los resultados pueden ser teóricos o prácticos, dependiendo de la naturaleza específica del estudio.</td>
+                    <td>Sin aplicación inmediata. Sus hallazgos pueden tener utilidad a largo plazo como base para otras investigaciones.</td>
+                    <td>Aplicación directa e inmediata. Los resultados se implementan en productos, procesos o políticas.</td>
+                </tr>
+                <tr>
+                    <td class="row-header">Relación con la teoría</td>
+                    <td>Puede generar nueva teoría o poner a prueba teorías existentes, sirviendo como puente entre lo teórico y lo práctico.</td>
+                    <td>Genera, reformula o valida teorías. Es el origen del conocimiento teórico fundamental.</td>
+                    <td>Utiliza teorías existentes como marco de referencia para resolver problemas prácticos.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footer-info">
+            Thomas Mujica | C.I: 30.102.703 | Ingeniería en Sistemas | Politécnico Santiago Mariño - Extensión Puerto Ordaz
+        </div>
+    </div>
+
+    <!-- ==================== PÁGINA 6: CUADRO RESUMEN Y CONCLUSIONES ==================== -->
+    <div class="page content-page">
+        <h1>Cuadro Comparativo</h1>
+        <p class="subtitle">Investigación Científica, Pura y Aplicada</p>
+
+        <h2>5. Cuadro Resumen Comparativo</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 20%;">Dimensión</th>
+                    <th style="width: 27%;">Investigación Científica</th>
+                    <th style="width: 27%;">Investigación Pura</th>
+                    <th style="width: 27%;">Investigación Aplicada</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="row-header">Definición</td>
+                    <td>Proceso sistemático y verificable para generar conocimiento válido sobre fenómenos observables.</td>
+                    <td>Investigación orientada a ampliar el conocimiento teórico sin aplicación práctica inmediata.</td>
+                    <td>Investigación orientada a resolver problemas específicos mediante la aplicación de conocimientos previos.</td>
+                </tr>
+                <tr>
+                    <td class="row-header">Propósito</td>
+                    <td>Describir, explicar, predecir y controlar fenómenos mediante el método científico.</td>
+                    <td>Satisfacer la curiosidad científica y desarrollar teorías fundamentales.</td>
+                    <td>Encontrar soluciones prácticas a problemas concretos de la sociedad o la industria.</td>
+                </tr>
+                <tr>
+                    <td class="row-header">Características clave</td>
+                    <td>Sistematicidad, objetividad, verificabilidad, generalización y comunicabilidad.</td>
+                    <td>Teórica, curiosa, universal, sin valor comercial directo, base de la ciencia aplicada.</td>
+                    <td>Práctica, específica, interdisciplinaria, resultados medibles y colaborativa.</td>
+                </tr>
+                <tr>
+                    <td class="row-header">Ejemplos</td>
+                    <td>Estudio del comportamiento de materiales bajo estrés; análisis de patrones de consumo energético.</td>
+                    <td>Descubrimiento de la estructura del ADN; formulación de la teoría de la relatividad.</td>
+                    <td>Desarrollo de una vacuna contra una enfermedad; diseño de un puente antisísmico.</td>
+                </tr>
+                <tr>
+                    <td class="row-header">Impacto</td>
+                    <td>Amplio, puede ser teórico o práctico, a corto o largo plazo.</td>
+                    <td>A largo plazo, indirecto, pero fundamental para el progreso científico.</td>
+                    <td>A corto plazo, directo e inmediato en el contexto de aplicación.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>6. Conclusiones</h2>
+
+        <div class="box">
+            <h4>Complementariedad esencial</h4>
+            <p>La investigación científica, pura y aplicada no son excluyentes, sino complementarias. La pura genera el conocimiento teórico fundamental, la aplicada lo transforma en soluciones prácticas, y la científica garantiza que ambos procesos sean rigurosos, válidos y verificables. Sin investigación pura, la aplicada carecería de fundamentos teóricos; sin investigación aplicada, la pura no tendría impacto en la sociedad.</p>
+        </div>
+
+        <div class="box box-gold">
+            <h4>Relación jerárquica</h4>
+            <p>La investigación científica es la categoría superior que engloba a la pura y a la aplicada. Dentro de la investigación científica, la pura se ocupa de la teoría y la aplicada de la práctica. Muchas investigaciones modernas presentan características mixtas, combinando el rigor teórico de la pura con la utilidad práctica de la aplicada.</p>
+        </div>
+
+        <div class="box box-green">
+            <h4>Relevancia para la ingeniería</h4>
+            <p>En el campo de la ingeniería, es fundamental comprender estas distinciones para diseñar proyectos de investigación apropiados. La investigación básica en ingeniería puede explorar nuevos materiales o principios físicos, mientras que la aplicada desarrolla prototipos, optimiza procesos o resuelve problemas técnicos específicos. Ambas son científicas y ambas son necesarias para el avance tecnológico.</p>
+        </div>
+
+        <div class="footer-info">
+            Thomas Mujica | C.I: 30.102.703 | Ingeniería en Sistemas | Politécnico Santiago Mariño - Extensión Puerto Ordaz
+        </div>
+    </div>
+
+    <!-- ==================== PÁGINA 7: REFERENCIAS ==================== -->
+    <div class="page content-page">
+        <h1>Cuadro Comparativo</h1>
+        <p class="subtitle">Investigación Científica, Pura y Aplicada</p>
+
+        <h2>Referencias Bibliográficas</h2>
+
+        <div class="referencias">
+            <p>Baena Paz, G. (2017). <em>Metodología de la investigación científica</em>. Grupo Editorial Patria.</p>
+
+            <p>Bunge, M. (1999). <em>La ciencia, su método y su filosofía</em>. Ediciones de la Revista de Occidente.</p>
+
+            <p>Campbell, D. T., & Stanley, J. C. (1973). <em>Diseños experimentales y cuasi-experimentales en la investigación social</em>. Amorrortu Editores.</p>
+
+            <p>Concepto.de. (2024, 24 de septiembre). Investigación aplicada: Qué es, características y ejemplos. <em>Concepto.de</em>. https://concepto.de/investigacion-aplicada/</p>
+
+            <p>Cook, T. D., & Campbell, D. T. (1986). <em>Quasi-experimentation: Design and analysis issues for field settings</em>. Houghton Mifflin.</p>
+
+            <p>Hernández, R., Fernández, C., & Baptista, P. (2014). <em>Metodología de la investigación</em> (6ª ed.). McGraw-Hill.</p>
+
+            <p>Lifeder. (s.f.). Investigación pura: Características, tipos, ejemplos. <em>Lifeder</em>. https://www.lifeder.com/investigacion-pura/</p>
+
+            <p>QuestionPro. (2024, 21 de mayo). Investigación básica: Qué es, ventajas y ejemplos. <em>QuestionPro</em>. https://www.questionpro.com/blog/es/investigacion-basica/</p>
+
+            <p>Universidad Veracruzana. (s.f.). Tipos de investigación. <em>Biblioteca Digital de Humanidades</em>. https://www.uv.mx/apps/bdh/investigacion/unidad1/investigacion-tipos.html</p>
+
+            <p>UPIICSA-IPN. (s.f.). 1.2.5.1 Investigación pura y 1.2.5.2 Investigación aplicada. <em>Recursos Didácticos Digitales</em>. https://www.sites.upiicsa.ipn.mx/uteycv/rdd/metodologia/men_sup/u1/temas/t125.html</p>
+        </div>
+
+        <div class="footer-info">
+            Thomas Mujica | C.I: 30.102.703 | Ingeniería en Sistemas | Politécnico Santiago Mariño - Extensión Puerto Ordaz
+        </div>
+    </div>
+
+</body>
+</html>
